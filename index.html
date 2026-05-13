@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background-color: #0f172a; color: white; font-family: 'Segoe UI', sans-serif; padding: 15px; margin: 0; }
+        .page { display: none; }
+        .active { display: block; }
+        
+        h3 { text-align: center; color: #cbd5e1; margin-bottom: 20px; font-size: 18px; text-transform: uppercase; }
+
+        /* বাটন স্টাইল */
+        .btn {
+            display: flex; align-items: center; justify-content: flex-start;
+            width: 100%; padding: 14px 20px; margin-bottom: 12px; border: none;
+            border-radius: 15px; color: white; font-size: 16px; font-weight: bold;
+            cursor: pointer; transition: 0.2s; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .btn:active { transform: scale(0.97); }
+
+        /* রঙসমূহ (Gradients) */
+        .blue { background: linear-gradient(135deg, #1e40af, #3b82f6); }    /* নীল */
+        .green { background: linear-gradient(135deg, #15803d, #22c55e); }   /* সবুজ */
+        .red { background: linear-gradient(135deg, #b91c1c, #ef4444); }     /* লাল */
+        .purple { background: linear-gradient(135deg, #6d28d9, #a855f7); }  /* বেগুনি */
+
+        .logo { width: 25px; height: 25px; margin-right: 15px; object-fit: contain; }
+        .back-btn { background: transparent; color: #94a3b8; border: 1px solid #334155; padding: 8px 15px; border-radius: 8px; margin-bottom: 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="mainPage" class="page active">
+        <h3>🏠 Main Menu</h3>
+        <button class="btn blue" onclick="showPage('servicePage')">🎁 GET NUMBER</button>
+        <button class="btn green" onclick="send('STATUS')">📊 STATUS</button>
+        <button class="btn purple" onclick="send('SUPPORT')">☎️ SUPPORT</button>
+        <button class="btn red" onclick="showPage('adminPage')">⚙️ ADMIN PANEL</button>
+    </div>
+
+    <div id="servicePage" class="page">
+        <button class="back-btn" onclick="showPage('mainPage')">⬅ Back</button>
+        <h3>📱 Select Service</h3>
+        <button class="btn blue" onclick="send('Google')"><img class="logo" src="https://img.icons8.com/color/48/google-logo.png"> Google</button>
+        <button class="btn green" onclick="send('WhatsApp')"><img class="logo" src="https://img.icons8.com/color/48/whatsapp.png"> WhatsApp</button>
+        <button class="btn purple" onclick="send('Facebook')"><img class="logo" src="https://img.icons8.com/color/48/facebook-new.png"> Facebook</button>
+        <button class="btn blue" onclick="send('Instagram')"><img class="logo" src="https://img.icons8.com/color/48/instagram-new.png"> Instagram</button>
+        <button class="btn red" onclick="send('TikTok')"><img class="logo" src="https://img.icons8.com/color/48/tiktok.png"> TikTok</button>
+        <button class="btn purple" onclick="send('Telegram')"><img class="logo" src="https://img.icons8.com/color/48/telegram-app.png"> Telegram</button>
+    </div>
+
+    <div id="adminPage" class="page">
+        <button class="back-btn" onclick="showPage('mainPage')">⬅ Back</button>
+        <h3>⚙️ Admin Control</h3>
+        <button class="btn green" onclick="send('ADM_ADD')">➕ Add Stock</button>
+        <button class="btn red" onclick="send('ADM_REM')">🗑️ Remove Stock</button>
+        <button class="btn blue" onclick="send('ADM_CH')">📢 Manage Channels</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // পেজ পরিবর্তনের ফাংশন
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // বটের কাছে ডেটা পাঠানোর ফাংশন
+        function send(data) {
+            tg.sendData(data);
+            tg.close();
+        }
+    </script>
+</body>
+</html>
